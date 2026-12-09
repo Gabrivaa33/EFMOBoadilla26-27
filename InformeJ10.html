@@ -81,6 +81,10 @@
       border-left: 4px solid var(--azul);
     }
 
+    #seccion-confirmada {
+      position: relative;
+    }
+
     .seccion h3 {
       color: var(--azul);
       font-size: 1.5rem;
@@ -88,7 +92,26 @@
       margin-bottom: 20px;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
+    }
+
+    .stats-sync-hint {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #00e676;
+      background: rgba(0, 230, 118, 0.12);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-left: auto;
+    }
+
+    .stats-sync-hint.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .seccion h3::before {
@@ -313,23 +336,28 @@
       white-space: nowrap;
     }
 
-    /* NUEVOS ESTILOS PARA TARJETAS */
+    /* NUEVOS ESTILOS PARA TARJETAS Y SUSTITUCIÓN */
     .player-cards-side-responsive {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 2px;
+      gap: 3px;
       position: absolute;
       right: 38px;
       top: -8px;
       z-index: 4;
     }
     
-    .player-cards-row-responsive {
+    .player-cards-row-responsive, .player-sub-row-responsive {
       font-size: 0.9rem;
       line-height: 1;
       text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
       white-space: nowrap;
+    }
+
+    .player-cards-placeholder-responsive {
+      visibility: hidden;
+      pointer-events: none;
     }
 
     /* Estilos para la alineación con banquillo */
@@ -440,6 +468,195 @@
       white-space: nowrap;
     }
 
+    /* ESTILOS DE INTERACCIÓN Y POPUP EMERGENTE PARA STATS Jx */
+    .player-responsive.has-player-stats {
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .player-responsive.has-player-stats:hover {
+      transform: translateY(-2px);
+    }
+
+    .player-responsive.has-player-stats:hover .player-circle-responsive {
+      border-color: #00e676;
+      box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.55), 0 3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .bench-player-responsive.has-player-stats {
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+      border-radius: 6px;
+    }
+
+    .bench-player-responsive.has-player-stats:hover {
+      background-color: rgba(0, 230, 118, 0.12);
+    }
+
+    .player-stats-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 10, 30, 0.78);
+      backdrop-filter: blur(5px);
+      border-radius: 15px;
+      padding: 18px 14px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .player-stats-overlay.open {
+      display: flex;
+    }
+
+    .player-stats-modal-card {
+      position: sticky;
+      top: 18px;
+      width: 100%;
+      max-width: 460px;
+      max-height: min(460px, calc(100vh - 48px), 94%);
+      background-color: rgba(24, 31, 38, 0.97);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 6px solid #00e676;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      color: #ffffff;
+    }
+
+    .player-stats-modal-header {
+      padding: 16px 18px;
+      background-color: rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .player-stats-modal-title-group {
+      min-width: 0;
+    }
+
+    .player-stats-modal-subtitle {
+      font-size: 0.7rem;
+      color: #90a4ae;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .player-stats-modal-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .player-stats-modal-pos {
+      font-size: 0.8rem;
+      color: #00e676;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .player-stats-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .player-stats-modal-rating {
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.7rem;
+      line-height: 1;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+
+    .player-stats-modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .player-stats-modal-close:hover {
+      background: rgba(255, 68, 68, 0.25);
+      border-color: #ff4444;
+      transform: scale(1.05);
+    }
+
+    .player-stats-modal-body {
+      padding: 6px 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .player-stats-modal-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .player-stats-modal-body::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .player-stats-modal-body::-webkit-scrollbar-thumb {
+      background: rgba(0, 230, 118, 0.45);
+      border-radius: 3px;
+    }
+
+    .player-stats-modal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .player-stats-modal-row:last-child {
+      border-bottom: none;
+    }
+
+    .player-stats-modal-row:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.025);
+    }
+
+    .player-stats-modal-label {
+      color: #cfd8dc;
+      font-size: 0.9rem;
+    }
+
+    .player-stats-modal-value {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
     /* MEDIA QUERIES */
     @media (max-width: 768px) {
       .container-informe {
@@ -492,7 +709,7 @@
         top: -6px;
       }
       
-      .player-cards-row-responsive {
+      .player-cards-row-responsive, .player-sub-row-responsive {
         font-size: 0.8rem;
       }
     }
@@ -734,8 +951,11 @@
     </script>
   </div>
   <!-- Alineación Confirmada -->
-  <div class="seccion">
-    <h3>Alineación Confirmada</h3>
+  <div class="seccion" id="seccion-confirmada">
+    <h3>
+      <span>Alineación Confirmada</span>
+      <span id="stats-sync-hint" class="stats-sync-hint"></span>
+    </h3>
 
     <div class="container-responsive">
       <div class="header-responsive">
@@ -763,6 +983,24 @@
       </div>
     </div>
 
+    <!-- Popup emergente de estadísticas individuales del jugador (sincronizado con StatsJx) -->
+    <div id="player-stats-overlay" class="player-stats-overlay" role="dialog" aria-modal="true" aria-labelledby="player-stats-modal-name">
+      <div id="player-stats-modal-card" class="player-stats-modal-card">
+        <div class="player-stats-modal-header">
+          <div class="player-stats-modal-title-group">
+            <div id="player-stats-modal-subtitle" class="player-stats-modal-subtitle">Estadísticas del partido</div>
+            <div id="player-stats-modal-name" class="player-stats-modal-name"></div>
+            <span id="player-stats-modal-pos" class="player-stats-modal-pos"></span>
+          </div>
+          <div class="player-stats-modal-actions">
+            <div id="player-stats-modal-rating" class="player-stats-modal-rating"></div>
+            <button type="button" id="player-stats-modal-close" class="player-stats-modal-close" aria-label="Cerrar estadísticas" title="Cerrar">✕</button>
+          </div>
+        </div>
+        <div id="player-stats-modal-body" class="player-stats-modal-body"></div>
+      </div>
+    </div>
+
     <script>
       // Datos de los jugadores organizados por posición - ALINEACIÓN CONFIRMADA
       const playersConfirmada = {
@@ -773,7 +1011,8 @@
                         "rating": "6,1",
                         "goals": 0,
                         "assists": 0,
-                        "cards": null
+                        "cards": null,
+                        "isSubOut": false
                 }
         ],
         "defensas": [
@@ -783,7 +1022,8 @@
                         "rating": "7,1",
                         "goals": 0,
                         "assists": 0,
-                        "cards": null
+                        "cards": null,
+                        "isSubOut": false
                 },
                 {
                         "number": "16",
@@ -791,7 +1031,8 @@
                         "rating": "6,4",
                         "goals": 0,
                         "assists": 0,
-                        "cards": null
+                        "cards": null,
+                        "isSubOut": true
                 },
                 {
                         "number": "4",
@@ -799,7 +1040,8 @@
                         "rating": "6,1",
                         "goals": 0,
                         "assists": 0,
-                        "cards": null
+                        "cards": null,
+                        "isSubOut": true
                 },
                 {
                         "number": "17",
@@ -807,7 +1049,8 @@
                         "rating": "6,4",
                         "goals": 0,
                         "assists": 0,
-                        "cards": "🔴"
+                        "cards": "🔴",
+                        "isSubOut": false
                 },
                 {
                         "number": "18",
@@ -815,7 +1058,8 @@
                         "rating": "7,6",
                         "goals": 0,
                         "assists": 0,
-                        "cards": null
+                        "cards": null,
+                        "isSubOut": true
                 }
         ],
         "mediocentros": [
@@ -825,7 +1069,8 @@
                         "rating": "7,2",
                         "goals": 0,
                         "assists": 0,
-                        "cards": null
+                        "cards": null,
+                        "isSubOut": false
                 },
                 {
                         "number": "6",
@@ -833,7 +1078,8 @@
                         "rating": "6,7",
                         "goals": 0,
                         "assists": 0,
-                        "cards": null
+                        "cards": null,
+                        "isSubOut": false
                 },
                 {
                         "number": "21",
@@ -841,7 +1087,8 @@
                         "rating": "7,3",
                         "goals": 0,
                         "assists": 0,
-                        "cards": null
+                        "cards": null,
+                        "isSubOut": false
                 },
                 {
                         "number": "19",
@@ -849,7 +1096,8 @@
                         "rating": "6,4",
                         "goals": 0,
                         "assists": 0,
-                        "cards": null
+                        "cards": null,
+                        "isSubOut": true
                 }
         ],
         "delanteros": [
@@ -859,7 +1107,8 @@
                         "rating": "6,4",
                         "goals": 0,
                         "assists": 0,
-                        "cards": null
+                        "cards": null,
+                        "isSubOut": true
                 }
         ]
 };
@@ -963,7 +1212,7 @@
       }
 
       // Función para crear HTML de estadísticas
-      function createStatsHTML(goals, assists, cards) {
+      function createStatsHTML(goals, assists, cards, isSubOut) {
         let statsHTML = '';
         let cardsHTML = '';
         
@@ -983,11 +1232,19 @@
           `;
         }
         
-        // HTML para tarjetas (a la izquierda)
-        if (cards) {
+        // HTML para tarjetas y sustituido (a la izquierda)
+        if (cards || isSubOut) {
+          const cardRowHTML = cards
+            ? `<div class="player-cards-row-responsive">${cards}</div>`
+            : `<div class="player-cards-row-responsive player-cards-placeholder-responsive" aria-hidden="true">&nbsp;</div>`;
+          const subRowHTML = isSubOut
+            ? `<div class="player-sub-row-responsive">🔄</div>`
+            : '';
+
           cardsHTML = `
             <div class="player-cards-side-responsive">
-              <div class="player-cards-row-responsive">${cards}</div>
+              ${cardRowHTML}
+              ${subRowHTML}
             </div>
           `;
         }
@@ -1009,8 +1266,9 @@
           rowPlayers.forEach(player => {
             const playerElement = document.createElement('div');
             playerElement.className = 'player-responsive';
+            playerElement.setAttribute('data-player-name', player.name || '');
 
-            const statsHTML = createStatsHTML(player.goals || 0, player.assists || 0, player.cards);
+            const statsHTML = createStatsHTML(player.goals || 0, player.assists || 0, player.cards, Boolean(player.isSubOut));
 
             playerElement.innerHTML = `
               <div class="player-with-stats-responsive">
@@ -1050,6 +1308,7 @@
         benchPlayers.forEach(player => {
           const benchPlayerElement = document.createElement('div');
           benchPlayerElement.className = 'bench-player-responsive';
+          benchPlayerElement.setAttribute('data-player-name', player.name || '');
 
           let statsHTML = '';
           if ((player.goals && player.goals > 0) || (player.assists && player.assists > 0) || player.cards) {
@@ -1083,8 +1342,229 @@
         });
       }
 
+      // === CONEXIÓN AUTOMÁTICA CON StatsJx ===
+      const jornadaStatsNum = "10";
+      let syncedPlayerStatsMap = null;
+
+      function normalizeStatsPlayerName(name) {
+        if (!name) return '';
+        return String(name)
+          .replace(/^#\d+\s*/, '')
+          .toLowerCase()
+          .trim()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function compactStatsName(name) {
+        return normalizeStatsPlayerName(name)
+          .replace(/\./g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function findStatsForPlayer(playerName) {
+        if (!syncedPlayerStatsMap || !playerName) return null;
+        const norm = normalizeStatsPlayerName(playerName);
+        if (!norm) return null;
+
+        if (syncedPlayerStatsMap.byNorm[norm]) {
+          return syncedPlayerStatsMap.byNorm[norm];
+        }
+
+        const compact = compactStatsName(playerName);
+        if (compact && syncedPlayerStatsMap.byCompact[compact]) {
+          return syncedPlayerStatsMap.byCompact[compact];
+        }
+
+        if (compact && compact.length >= 3) {
+          const matches = syncedPlayerStatsMap.list.filter(item => {
+            const c = item.compact;
+            return c.startsWith(compact + ' ') || compact.startsWith(c + ' ');
+          });
+          if (matches.length === 1) {
+            return matches[0];
+          }
+        }
+
+        return null;
+      }
+
+      function openPlayerStatsModal(statsData) {
+        const overlay = document.getElementById('player-stats-overlay');
+        const subtitleEl = document.getElementById('player-stats-modal-subtitle');
+        const nameEl = document.getElementById('player-stats-modal-name');
+        const posEl = document.getElementById('player-stats-modal-pos');
+        const ratingEl = document.getElementById('player-stats-modal-rating');
+        const bodyEl = document.getElementById('player-stats-modal-body');
+        if (!overlay || !nameEl || !bodyEl) return;
+
+        if (subtitleEl) {
+          subtitleEl.textContent = 'Stats J' + jornadaStatsNum + (statsData.matchTitle ? ' · ' + statsData.matchTitle : '');
+        }
+        nameEl.textContent = statsData.name;
+        if (posEl) {
+          posEl.textContent = statsData.pos || '';
+          posEl.style.display = statsData.pos ? 'block' : 'none';
+        }
+        if (ratingEl) {
+          ratingEl.textContent = statsData.rating || '';
+          ratingEl.style.display = statsData.rating ? 'block' : 'none';
+        }
+
+        bodyEl.innerHTML = '';
+        statsData.rows.forEach(row => {
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'player-stats-modal-row';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'player-stats-modal-label';
+          labelSpan.textContent = row.label;
+
+          const valSpan = document.createElement('span');
+          valSpan.className = 'player-stats-modal-value';
+          valSpan.textContent = row.value;
+
+          rowDiv.appendChild(labelSpan);
+          rowDiv.appendChild(valSpan);
+          bodyEl.appendChild(rowDiv);
+        });
+
+        bodyEl.scrollTop = 0;
+        overlay.classList.add('open');
+      }
+
+      function closePlayerStatsModal() {
+        const overlay = document.getElementById('player-stats-overlay');
+        if (overlay) overlay.classList.remove('open');
+      }
+
+      function activateStatsClicks() {
+        if (!syncedPlayerStatsMap) return;
+
+        document.querySelectorAll('#formation-container-confirmada .player-responsive, #bench-container .bench-player-responsive').forEach(el => {
+          const pName = el.getAttribute('data-player-name') || '';
+          const matched = findStatsForPlayer(pName);
+          if (matched) {
+            el.classList.add('has-player-stats');
+            el.setAttribute('title', 'Clic para ver estadísticas de ' + matched.name + ' (J' + jornadaStatsNum + ')');
+            el.onclick = function () {
+              openPlayerStatsModal(matched);
+            };
+          }
+        });
+
+        const hint = document.getElementById('stats-sync-hint');
+        if (hint) {
+          hint.textContent = '📊 Stats J' + jornadaStatsNum + ' conectadas (clic en un jugador)';
+          hint.classList.add('visible');
+        }
+      }
+
+      async function tryLoadJornadaStats() {
+        if (!jornadaStatsNum) return;
+        const cleanJ = jornadaStatsNum.replace(/[^0-9a-zA-Z_-]/g, '');
+        if (!cleanJ) return;
+
+        const candidates = [
+          'StatsJ' + cleanJ + '.html',
+          'StatsJ' + cleanJ,
+          'statsJ' + cleanJ + '.html',
+          'statsj' + cleanJ + '.html'
+        ];
+
+        for (const url of candidates) {
+          try {
+            const res = await fetch(url, { cache: 'no-cache' });
+            if (!res.ok) continue;
+            const htmlText = await res.text();
+            if (!htmlText || !htmlText.includes('player-card')) continue;
+
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlText, 'text/html');
+            const cards = doc.querySelectorAll('.player-card');
+            if (!cards || cards.length === 0) continue;
+
+            const matchTitleEl = doc.querySelector('.match-header h1');
+            const matchTitle = matchTitleEl ? matchTitleEl.textContent.trim() : '';
+
+            const byNorm = {};
+            const byCompact = {};
+            const list = [];
+
+            cards.forEach(card => {
+              const nameEl = card.querySelector('.player-name');
+              const posEl = card.querySelector('.player-pos');
+              const ratingEl = card.querySelector('.rating-badge');
+              const statsContainer = card.querySelector('.stats-container');
+              if (!nameEl || !statsContainer) return;
+
+              const name = nameEl.textContent.trim();
+              if (!name) return;
+
+              const rows = [];
+              statsContainer.querySelectorAll('.stat-row').forEach(r => {
+                const l = r.querySelector('.stat-label');
+                const v = r.querySelector('.stat-value');
+                if (l || v) {
+                  rows.push({
+                    label: l ? l.textContent.trim() : '',
+                    value: v ? v.textContent.trim() : ''
+                  });
+                }
+              });
+
+              if (rows.length === 0) return;
+
+              const entry = {
+                name,
+                norm: normalizeStatsPlayerName(name),
+                compact: compactStatsName(name),
+                pos: posEl ? posEl.textContent.trim() : '',
+                rating: ratingEl ? ratingEl.textContent.trim() : '',
+                matchTitle,
+                rows
+              };
+
+              byNorm[entry.norm] = entry;
+              byCompact[entry.compact] = entry;
+              list.push(entry);
+            });
+
+            if (list.length > 0) {
+              syncedPlayerStatsMap = { byNorm, byCompact, list };
+              activateStatsClicks();
+              break;
+            }
+          } catch (err) {
+            // Silencioso si el archivo StatsJx no existe o no es accesible
+          }
+        }
+      }
+
+      (function setupStatsModalListeners() {
+        const overlay = document.getElementById('player-stats-overlay');
+        const card = document.getElementById('player-stats-modal-card');
+        const closeBtn = document.getElementById('player-stats-modal-close');
+        if (closeBtn) closeBtn.addEventListener('click', closePlayerStatsModal);
+        if (overlay) {
+          overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closePlayerStatsModal();
+          });
+        }
+        if (card) {
+          card.addEventListener('click', function (e) {
+            e.stopPropagation();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closePlayerStatsModal();
+        });
+      })();
+
       renderFormationConfirmada('5-4-1');
       renderBench();
+      tryLoadJornadaStats();
     </script>
   </div>
 
